@@ -8,5 +8,6 @@ from .p05_agent_workshop import PHASE as P5
 from .p06_proof_bench import PHASE as P6
 from .p07_flowroom import PHASE as P7
 from .p08_frontier_lab import PHASE as P8
+from .p09_data_operations import PHASE as P9
 
-PHASES = [P1, P2, P3, P4, P5, P6, P7, P8]
+PHASES = [P1, P2, P3, P4, P5, P6, P7, P8, P9]

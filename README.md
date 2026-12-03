@@ -8,6 +8,8 @@ Madan Mohan maintains this atlas as portfolio work for technical product managem
 
 Work in order if the material is new. Drop into a phase if you already know the earlier ground. Every project has an offline path. Hosted models are optional and named where they help.
 
+Days 01–100 are the core plan. Their numbers do not change. [Phase 09, Data Operations Lab](atlas/09-data-operations-lab/README.md) adds three bonus projects as Days 101, 102, and 103. Those folders ship a small program, synthetic data, and tests. They point back at earlier days instead of repeating them.
+
 ## Phase map
 
 | Phase | Days | Projects | What you leave able to do |
@@ -20,6 +22,7 @@ Work in order if the material is new. Drop into a phase if you already know the 
 | [06. Proof Bench: Evals and Harnesses](atlas/06-proof-bench/README.md) | 65–78 | 14 | Put a number and a failing fixture on an agent behavior you care about. |
 | [07. Flowroom: Analytics and Pipelines](atlas/07-flowroom/README.md) | 79–90 | 12 | Build a small warehouse path you can rerun without double-counting or leaking the future. |
 | [08. Frontier Lab](atlas/08-frontier-lab/README.md) | 91–100 | 10 | Explain a recent system pattern by building a small, testable version of it. |
+| [09. Data Operations Lab](atlas/09-data-operations-lab/README.md) | 101–103 | 3 | Run annotation, dataset checks, and a staged ops workflow offline, and point at the earlier day each check came from. |
 
 ## How a project folder works
 
@@ -27,10 +30,11 @@ Work in order if the material is new. Drop into a phase if you already know the 
 - Prefer the standard library early. Add a dependency when the folder names it, and pin it in that folder's notes.
 - When a model is involved, ship a scripted or fixture response first so the control flow is testable without a key.
 - Treat **Step ahead** as the design you would propose in a review, after the core path already works. Do not start there.
+- Days 01–100 are build briefs. The Phase 09 folders also contain the reference program and `python3 -m unittest` tests.
 
 ## What this collection is for
 
-The atlas covers AI agents, retrieval-augmented generation, evals, eval harnesses, classical machine learning, data analytics, analytics workflows, data pipelines, transformers, and recent system patterns. It is a curriculum, not a framework. Projects stay separate so you can show one of them without dragging the other ninety-nine along.
+The atlas covers AI agents, retrieval-augmented generation, evals, eval harnesses, classical machine learning, data analytics, analytics workflows, data pipelines, transformers, and recent system patterns. Phase 09 is the bonus on data operations: annotation, dataset quality, and a multi-stage ops workflow. It is a curriculum, not a framework. Projects stay separate so you can show one of them without dragging the rest of the atlas along.
 
 ## Phase 01: Field Notes: Data & Measurement
 
@@ -187,6 +191,16 @@ Days 91–100. Practice the system patterns that showed up after plain chat: ver
 | 98 | Advanced | [Task Envelopes Between Processes](atlas/08-frontier-lab/day-98-task-envelopes/README.md) | Pass a task envelope from a requester to a worker and return a completion receipt a third process can cancel. |
 | 99 | Advanced | [A Cheap Proposal and a Strong Confirm](atlas/08-frontier-lab/day-99-cheap-confirm/README.md) | Let a cheap policy propose a tool and a strong policy confirm or override it, and log the override rate. |
 | 100 | Advanced | [Field Study: A Handbook Agent Under a Harness](atlas/08-frontier-lab/day-100-handbook-field-study/README.md) | Answer handbook questions with retrieval, a budget, and a cassette, and attach an evidence note to the run. |
+
+## Phase 09: Data Operations Lab
+
+Days 101–103. Bonus projects. Days 101–103 do not renumber the core plan. They ship a runnable annotation pipeline, a dataset-quality report, and a five-stage ops workflow on synthetic notes, with a deterministic model client and no paid API.
+
+| Day | Level | Project | Summary |
+| --- | --- | --- | --- |
+| 101 | Advanced | [AI-Powered Data Annotation Pipeline](atlas/09-data-operations-lab/day-101-annotation-pipeline/README.md) | Classify support notes with a pluggable model, queue low-confidence rows, and score them against a reference set. |
+| 102 | Advanced | [AI Training Dataset Quality Framework](atlas/09-data-operations-lab/day-102-dataset-quality/README.md) | Check a training set for gaps, exact and near duplicates, label conflicts, class mix, and split leakage, then write a responsible-AI note. |
+| 103 | Advanced | [Multi-Agent Data Operations Automation](atlas/09-data-operations-lab/day-103-multi-agent-ops/README.md) | Run intake, classification, validation, exceptions, and reporting as separate stages, each with a narrow context packet. |
 
 ## A note on scope
 

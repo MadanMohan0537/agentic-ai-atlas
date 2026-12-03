@@ -1,0 +1,10 @@
+{"id": "r1", "text": "brake lever loose at dock 4", "label": "bike_issue", "split": "train"}
+{"id": "r2", "text": "brake lever loose at dock 4", "label": "bike_issue", "split": "train"}
+{"id": "r3", "text": "brake lever is loose at dock 4", "label": "billing", "split": "test"}
+{"id": "r4", "text": "charged twice for a day pass", "label": "billing", "split": "train"}
+{"id": "r5", "text": "", "label": "billing", "split": "train"}
+{"id": "r6", "text": "hours question", "label": "other", "split": "train"}
+{"id": "r7", "text": "missing label row", "split": "train"}
+{"id": "r8", "text": "chain fell off mid ride", "label": "bike_issue", "split": "train"}
+{"id": "r9", "text": "invoice for march is wrong", "label": "billing", "split": "test"}
+{"id": "r10", "text": "pedal snapped on the left side", "label": "bike_issue", "split": "train"}

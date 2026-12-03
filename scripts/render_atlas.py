@@ -87,6 +87,10 @@ def validate(phases: list[dict]) -> list[dict]:
                 ahead = project.get("ahead") or ""
                 if len(ahead.split()) < 50:
                     fail(f"day {day} advanced project needs a Step ahead ({len(ahead.split())} words)")
+            if day >= 101:
+                evaluation = project.get("evaluation") or ""
+                if len(evaluation.split()) < 40:
+                    fail(f"day {day} evaluation is thin ({len(evaluation.split())} words)")
             blob = " ".join(
                 [
                     project["title"],
@@ -104,10 +108,12 @@ def validate(phases: list[dict]) -> list[dict]:
                         fail(f"day {day} contains '{phrase}'")
             project["_phase"] = phase
             projects.append(project)
-    if seen_days != set(range(1, 101)):
-        missing = sorted(set(range(1, 101)) - seen_days)
-        extra = sorted(seen_days - set(range(1, 101)))
-        fail(f"days must be 1..100 missing={missing} extra={extra}")
+    core = set(range(1, 101))
+    bonus = {101, 102, 103}
+    if not core <= seen_days:
+        fail(f"core days 1..100 missing {sorted(core - seen_days)}")
+    if seen_days - core != bonus:
+        fail(f"bonus days must be 101..103, got {sorted(seen_days - core)}")
     return projects
 
 
@@ -138,6 +144,8 @@ def render_project(project: dict) -> str:
     lines += ["", "## How it works", ""]
     for i, step in enumerate(project["flow"], start=1):
         lines.append(f"{i}. {step}")
+    if project.get("evaluation"):
+        lines += ["", "## Evaluation", "", project["evaluation"].strip()]
     lines += ["", "## Tech stack", ""]
     for item in project["stack"]:
         lines.append(f"- {item}")
@@ -185,6 +193,8 @@ def render_root(phases: list[dict]) -> str:
         "",
         "Work in order if the material is new. Drop into a phase if you already know the earlier ground. Every project has an offline path. Hosted models are optional and named where they help.",
         "",
+        "Days 01–100 are the core plan. Their numbers do not change. [Phase 09, Data Operations Lab](atlas/09-data-operations-lab/README.md) adds three bonus projects as Days 101, 102, and 103. Those folders ship a small program, synthetic data, and tests. They point back at earlier days instead of repeating them.",
+        "",
         "## Phase map",
         "",
         "| Phase | Days | Projects | What you leave able to do |",
@@ -203,10 +213,11 @@ def render_root(phases: list[dict]) -> str:
         "- Prefer the standard library early. Add a dependency when the folder names it, and pin it in that folder's notes.",
         "- When a model is involved, ship a scripted or fixture response first so the control flow is testable without a key.",
         "- Treat **Step ahead** as the design you would propose in a review, after the core path already works. Do not start there.",
+        "- Days 01–100 are build briefs. The Phase 09 folders also contain the reference program and `python3 -m unittest` tests.",
         "",
         "## What this collection is for",
         "",
-        "The atlas covers AI agents, retrieval-augmented generation, evals, eval harnesses, classical machine learning, data analytics, analytics workflows, data pipelines, transformers, and recent system patterns. It is a curriculum, not a framework. Projects stay separate so you can show one of them without dragging the other ninety-nine along.",
+        "The atlas covers AI agents, retrieval-augmented generation, evals, eval harnesses, classical machine learning, data analytics, analytics workflows, data pipelines, transformers, and recent system patterns. Phase 09 is the bonus on data operations: annotation, dataset quality, and a multi-stage ops workflow. It is a curriculum, not a framework. Projects stay separate so you can show one of them without dragging the rest of the atlas along.",
         "",
     ]
     for phase in phases:
@@ -238,7 +249,7 @@ def render_plan(phases: list[dict]) -> str:
     lines = [
         "# Agentic AI Atlas — Full Plan",
         "",
-        "This is the consolidated build plan for all eight phases and all 100 projects. Each project also has a folder of its own, linked below, with the same spec. Advanced projects include a step-ahead extension: the next failure the core design does not yet handle.",
+        "This is the consolidated build plan for the eight core phases (Days 01–100) and the bonus Phase 09 (Days 101–103). Each project also has a folder of its own, linked below, with the same spec. Advanced projects include a step-ahead extension: the next failure the core design does not yet handle. Days 101–103 also include an evaluation section and a runnable reference program.",
         "",
         "The catalog of links lives in [README.md](README.md). This file is the plan written out in full.",
         "",
@@ -305,6 +316,8 @@ def render_plan(phases: list[dict]) -> str:
             lines += ["", "#### How it works", ""]
             for i, step in enumerate(project["flow"], start=1):
                 lines.append(f"{i}. {step}")
+            if project.get("evaluation"):
+                lines += ["", "#### Evaluation", "", project["evaluation"].strip()]
             lines += ["", "#### Tech stack", ""]
             for item in project["stack"]:
                 lines.append(f"- {item}")
@@ -324,17 +337,8 @@ def render_plan(phases: list[dict]) -> str:
 def main() -> None:
     projects = validate(PHASES)
     atlas = ROOT / "atlas"
-    # Remove previously rendered project trees so renamed slugs do not linger.
-    if atlas.exists():
-        for child in atlas.iterdir():
-            if child.is_dir():
-                for sub in child.rglob("*"):
-                    if sub.is_file():
-                        sub.unlink()
-                for sub in sorted(child.rglob("*"), reverse=True):
-                    if sub.is_dir():
-                        sub.rmdir()
-                child.rmdir()
+    # Write READMEs in place. Do not delete other files, so reference programs
+    # that live beside a generated write-up survive a re-render.
     for phase in PHASES:
         phase_dir = atlas / phase["dir"]
         phase_dir.mkdir(parents=True, exist_ok=True)
@@ -346,7 +350,7 @@ def main() -> None:
     (ROOT / "README.md").write_text(render_root(PHASES), encoding="utf-8")
     plan = render_plan(PHASES)
     (ROOT / "PLAN.md").write_text(plan, encoding="utf-8")
-    if plan.count("### Day ") != 100:
+    if plan.count("### Day ") != len(projects):
         fail(f"PLAN.md day headings = {plan.count('### Day ')}")
     print(f"rendered {len(projects)} projects and PLAN.md ({len(plan.splitlines())} lines)")
 

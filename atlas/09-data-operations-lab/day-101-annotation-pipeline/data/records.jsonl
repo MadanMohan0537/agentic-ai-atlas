@@ -1,0 +1,8 @@
+{"id": "n1", "text": "The brake lever is loose", "reference": "bike_issue"}
+{"id": "n2", "text": "I was charged twice", "reference": "billing"}
+{"id": "n3", "text": "Where are the hours for the depot", "reference": "other"}
+{"id": "n4", "text": "Hello there", "reference": "other"}
+{"id": "n5", "text": "Please refund me because the brake failed", "reference": "billing"}
+{"id": "n6", "text": "The chain fell off", "reference": "bike_issue"}
+{"id": "n7", "text": "Invoice for March is wrong", "reference": "billing"}
+{"id": "n8", "text": "Can you look at this", "reference": "other"}
