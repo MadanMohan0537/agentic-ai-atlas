@@ -1,0 +1,15 @@
+{
+  "name": "harbor-loop-support-notes",
+  "version": "0.1.0",
+  "license": "CC0-1.0",
+  "schema": ["id", "text", "label", "split"],
+  "known_limits": [
+    "Synthetic notes written for this exercise.",
+    "Three labels only.",
+    "Near-duplicate threshold is token Jaccard, not an embedding."
+  ],
+  "labels": ["bike_issue", "billing", "other"],
+  "min_per_class": 2,
+  "near_jaccard": 0.8,
+  "content_sha256": "bab34c312b3c0767cdbf018151a80b13c4af9178e92e8cb8f39533ca1ce00a6c"
+}
